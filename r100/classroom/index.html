@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robotics 100 Teaching Videos</title>
+  <style>
+    body {margin:0;padding:24px;font:1rem/1.45 system-ui,sans-serif}
+    main {max-width:880px;margin:auto}
+    nav a {display:flex;align-items:center;gap:18px;padding:22px 14px;border-bottom:1px solid #cedce3}
+    nav a:hover {background:#f0f8fa}
+    strong {display:block;font-size:1.35rem;color:#143854}
+    small {font-size:1rem;color:#415664;font-weight:400}
+    .play {display:grid;place-items:center;width:46px;height:46px;flex:none;background:#075e78;border-radius:50%;color:white}
+    nav a::after {content:"→";margin-left:auto;font-size:1.6rem}
+    
+    header {display:grid;grid-template-columns: minmax(130px,1fr) auto minmax(130px,1fr);align-items:center;gap:14px;padding-bottom:20px;border-bottom:2px solid #143854;margin-bottom:24px}
+    header img:first-child {width:84px;border-radius:9px}
+    header img:last-child {width:130px;justify-self:end}
+    header h1 {text-align:center;margin:0;color:#143854;font-size:clamp(1.4rem,3vw,1.85rem);line-height:1.2}
+    a {color:#075e78;font-weight:600;text-decoration:none}
+    a:hover {text-decoration:underline}
+    a:focus-visible,button:focus-visible {outline:3px solid #cc6500;outline-offset:4px}
+    @media(max-width:740px){
+      body {padding:16px}
+      header {grid-template-columns:1fr 1fr;gap:18px}
+      header img:first-child {width:64px}
+      header h1 {grid-area:2/1/3/3}
+    }
+
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../../images/westgate-church-logo.png" alt="Westgate Church">
+      <h1>Robotics 100 Teaching Videos</h1>
+      <img src="../../images/Quest_Logo_RGB_Black_300x100.png" alt="Quest">
+    </header>
+    <p id="preview" hidden>For videos that play and stop inside each lesson, double-click <strong style="display:inline;font-size:inherit">Start-Robotics.command</strong> on your Mac. Opening HTML files directly takes you to YouTube in this tab.</p>
+    <script>document.getElementById("preview").hidden = location.protocol !== "file:";</script>
+    <nav aria-label="Video lessons">
+      <a href="torque_segments.html"><span class="play" aria-hidden="true">▶</span><span><strong>Torque</strong><small>2 clips · 4 min 6 sec total</small></span></a>
+      <a href="gears_segment.html"><span class="play" aria-hidden="true">▶</span><span><strong>Gears</strong><small>1 clip · 6 min 31 sec</small></span></a>
+    </nav>
+  </main>
+</body>
+</html>

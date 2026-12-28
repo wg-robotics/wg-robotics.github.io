@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Torque Lesson</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; padding: 24px; line-height: 1.45; background:#fff; }
+    .container { max-width: 880px; margin: 0 auto; }
+    h1 { font-size: 1.5rem; margin: 0 0 8px 0; }
+    p  { margin: 0 0 12px 0; }
+    #frameWrap { width: 100%; aspect-ratio: 16/9; background:#000; border-radius: 12px; overflow: hidden; }
+    iframe { width: 100%; height: 100%; border: 0; display:block; }
+    .controls { display:flex; gap:8px; margin:12px 0 20px; flex-wrap:wrap; }
+    button { padding: 10px 14px; border-radius: 999px; border: 1px solid #ccc; background: white; cursor: pointer; }
+    button:hover { background:#f6f6f6; }
+    .status { font-size:0.95rem; color:#333; }
+    .small { color:#555; font-size:0.9rem; }
+
+    header {display:grid;grid-template-columns: minmax(130px,1fr) auto minmax(130px,1fr);align-items:center;gap:14px;padding-bottom:20px;border-bottom:2px solid #143854;margin-bottom:24px}
+    header img:first-child {width:84px;border-radius:9px}
+    header img:last-child {width:130px;justify-self:end}
+    header h1 {text-align:center;margin:0;color:#143854;font-size:clamp(1.4rem,3vw,1.85rem);line-height:1.2}
+    a {color:#075e78;font-weight:600;text-decoration:none}
+    a:hover {text-decoration:underline}
+    a:focus-visible,button:focus-visible {outline:3px solid #cc6500;outline-offset:4px}
+    @media(max-width:740px){
+      body {padding:16px}
+      header {grid-template-columns:1fr 1fr;gap:18px}
+      header img:first-child {width:64px}
+      header h1 {grid-area:2/1/3/3}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="../../images/westgate-church-logo.png" alt="Westgate Church">
+      <h1>Torque Lesson</h1>
+      <img src="../../images/Quest_Logo_RGB_Black_300x100.png" alt="Quest">
+    </header>
+    <p class="small">Click button to play segment.</p>
+
+    <div id="frameWrap">
+      <iframe title="Torque Lesson video" id="player" src="about:blank" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+
+    <div class="controls">
+      <button id="clip1Btn">▶ Play Clip 1</button>
+      <button id="clip2Btn">▶ Play Clip 2</button>
+      <button id="stopBtn">⏹ Stop</button>
+      <button id="muteHintBtn" title="YouTube player handles volume and muting, inside the frame.">ℹ️ Volume hint</button>
+    </div>
+
+    <p class="status" id="status">Status: Ready. Choose a clip to play.</p>
+    <a href="index.html">← All teaching videos</a>
+  </div>
+
+  <script>
+    // Easy-to-edit configuration
+    const CONFIG = {
+      clip1: { id: "tsY6ae5Ryp4", start: 0,   end: 36.1,  label: "Clip 1" },
+      clip2: { id: "MBXpB4bDp_o", start: 17.1,  end: 227, label: "Clip 2" }
+    };
+
+    const iframe = document.getElementById("player");
+    const statusEl = document.getElementById("status");
+    const localFile = location.protocol === "file:";
+    if (localFile) {
+      document.getElementById("frameWrap").hidden = true;
+      statusEl.textContent = "Play opens YouTube in this tab at the clip start. For automatic stopping and playback on this page, open Start-Robotics.command on your Mac.";
+      for (const id of ["stopBtn", "muteHintBtn"]) {
+        const button = document.getElementById(id);
+        if (button) button.hidden = true;
+      }
+    }
+
+    function playClip({id, start, end, label}) {
+      const from = Math.floor(start);
+      if (localFile) {
+        location.assign(`https://www.youtube.com/watch?v=${id}&t=${from}s`);
+        return;
+      }
+      iframe.src = `https://www.youtube.com/embed/${id}?start=${from}&end=${Math.floor(end)}&autoplay=1&rel=0&playsinline=1`;
+      statusEl.textContent = `${label} selected. If needed, press Play in the video.`;
+    }
+
+    document.getElementById("clip1Btn").addEventListener("click", () => playClip(CONFIG.clip1));
+    document.getElementById("clip2Btn").addEventListener("click", () => playClip(CONFIG.clip2));
+    document.getElementById("stopBtn").addEventListener("click", () => {
+      // Stop by clearing the src; this also prevents any replay
+      iframe.src = "about:blank";
+      statusEl.textContent = "Stopped.";
+    });
+
+    document.getElementById("muteHintBtn").addEventListener("click", () => {
+      alert("Use the volume/mute controls within the YouTube player (bottom left of the video frame).");
+    });
+  </script>
+</body>
+</html>
